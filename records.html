@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Wedding Bookings & Stats</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #EDE7DF;
+        }
+        .font-royal {
+            font-family: 'Cinzel', serif;
+        }
+        input, select, textarea {
+            user-select: auto;
+            font-size: 16px !important;
+        }
+        .kankotri-border {
+            border: 1.5px solid #E2D5C7;
+            box-shadow: inset 0 0 0 2px #FFFFFF, inset 0 0 0 3.5px #E8DEC8, 0 4px 16px rgba(91, 44, 70, 0.06);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center antialiased">
+
+    <!-- Mobile Screen Frame Container -->
+    <div class="w-full max-w-md bg-[#FAF7F2] min-h-screen flex flex-col shadow-2xl pb-24 relative border-x border-[#E3D9CC]">
+
+        <!-- Mobile Top App Bar (Royal Kankotri Header) -->
+        <header class="bg-gradient-to-r from-[#50223C] via-[#632F4E] to-[#50223C] text-white sticky top-0 z-30 px-4 py-3 shadow-md flex items-center justify-between border-b-2 border-[#C5A059]">
+            <div class="flex items-center space-x-2.5">
+                <!-- Royal Gold Ganeshji Emblem -->
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-[#DFBA73] to-[#B88E40] text-[#4A1F36] flex items-center justify-center font-bold shadow-md border border-[#F4E3BE]">
+                    <svg viewBox="0 0 64 64" fill="currentColor" class="w-6 h-6">
+                        <path d="M32 6c-2.2 0-4 1.8-4 4 0 1.5.8 2.8 2 3.5v3.2c-3.1.6-5.8 2.2-7.5 4.6-2.5-.9-5.3-.6-7.5 1-2.9 2.1-4 5.9-2.8 9.3 1.2 3.4 4.5 5.6 8.1 5.4.6 2.5 2 4.7 4 6.2v8.8c0 4.4 3.6 8 8 8h1c4.4 0 8-3.6 8-8v-3c2.8-1.5 5-3.9 6.2-6.8 1.4.5 2.9.7 4.4.4 3.7-.6 6.6-3.4 7.2-7.1.6-3.7-1.3-7.2-4.6-8.7-.3-2.9-1.8-5.5-4.1-7.1-2.4-1.7-5.4-2.2-8.2-1.5V13.5c1.2-.7 2-2 2-3.5 0-2.2-1.8-4-4-4zm-8.8 20.8c.8 0 1.5.5 1.8 1.2.3.8.1 1.6-.5 2.1-.6.6-1.5.7-2.2.3-.7-.4-1.1-1.2-.9-2 .2-.9 1-1.6 1.8-1.6zm18 0c.9 0 1.7.7 1.9 1.6.2.8-.2 1.6-.9 2-.7.4-1.6.3-2.2-.3-.6-.5-.8-1.3-.5-2.1.2-.7 1-1.2 1.7-1.2zM32 23c4.4 0 8 3.6 8 8 0 3-1.7 5.7-4.2 7-.6.3-1 .9-.9 1.6.6 2.9-.6 5.8-3.1 7.2-2.1 1.2-4.8.9-6.6-.7-.6-.5-1.4-.6-2.1-.2-1.6.9-3.6.4-4.5-1.2-.9-1.6-.4-3.6 1.2-4.5.6-.3 1-.9.9-1.6-.3-1.8.2-3.6 1.3-5.1.7-.9.9-2 .6-3.1-.7-2.6.8-5.3 3.4-6 1.7-.5 3.6-.2 5 1 .7.6 1.7.7 2.5.3 1.4-.7 2.3-2 2.5-3.5.3-2.4-1.4-4.6-3.8-4.9-1.4-.2-2.8.4-3.7 1.4-.6.7-1.7.9-2.5.4-.8-.5-1.1-1.5-.7-2.3 1.6-2.9 4.8-4.6 8.2-4.6z"/>
+                        <circle cx="32" cy="10" r="2.5" fill="#C5A059"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-royal font-bold text-sm text-[#F7EFE2] tracking-wider leading-tight">MAULIK'S WEDDING</h1>
+                    <p class="text-[10px] text-[#DFBA73] font-medium flex items-center gap-1">
+                        <span>🐘 28 February 2027</span>
+                        <span class="text-[#E6D4B5]">• शुभ विवाह</span>
+                    </p>
+                </div>
+            </div>
+            <!-- Export CSV Button (Kankotri gold accent) -->
+            <button id="exportCsvBtn" title="Download Excel/CSV"
+                class="flex items-center space-x-1 px-3 py-1.5 rounded-full bg-[#B88E40]/25 text-[#F3E2C4] hover:bg-[#B88E40]/40 text-xs font-semibold border border-[#C5A059]/50 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-[#E3C385]"></i>
+                <span class="font-royal text-[11px] tracking-wide">Excel/CSV</span>
+            </button>
+        </header>
+
+        <!-- Royal Sub-header Arch Strip with Floral Corners -->
+        <div class="bg-gradient-to-r from-[#ECE4D8] via-[#FAF6EF] to-[#ECE4D8] border-b border-[#E3D9CC] px-4 py-2 flex items-center justify-between text-[#5B2C46]">
+            <span class="text-xs">⚜️</span>
+            <span class="font-royal text-[11px] tracking-widest text-[#7D3E61] uppercase font-bold text-center">Live Wedding Budget & Bookings</span>
+            <span class="text-xs">⚜️</span>
+        </div>
+
+        <!-- Cloud / Demo Status Bar -->
+        <div id="statusBanner" class="bg-[#FFF8E7] border-b border-[#EBD7A0] text-[#7A5B1C] text-[11px] py-1.5 px-3 text-center hidden">
+            <span>⚡ <strong>Local Demo Mode</strong>. Connect Firebase to sync with family phones.</span>
+        </div>
+
+        <!-- Mobile Main Content -->
+        <main class="flex-1 p-4 space-y-4">
+            
+            <!-- Live Wedding Financial Summary Stats (Kankotri Styled) -->
+            <div class="grid grid-cols-3 gap-2">
+                <!-- Total Cost -->
+                <div class="bg-white rounded-xl kankotri-border p-2.5 text-center">
+                    <p class="font-royal text-[9px] font-bold text-[#8C6B7C] uppercase tracking-wider">Total Cost</p>
+                    <p id="statTotalCost" class="text-sm font-bold text-[#5B2C46] mt-0.5 truncate">₹0</p>
+                </div>
+
+                <!-- Total Paid -->
+                <div class="bg-white rounded-xl kankotri-border p-2.5 text-center">
+                    <p class="font-royal text-[9px] font-bold text-[#2D6A4F] uppercase tracking-wider">Total Paid</p>
+                    <p id="statTotalPaid" class="text-sm font-bold text-[#2D6A4F] mt-0.5 truncate">₹0</p>
+                </div>
+
+                <!-- Pending Due -->
+                <div class="bg-white rounded-xl kankotri-border p-2.5 text-center">
+                    <p class="font-royal text-[9px] font-bold text-[#9A5B10] uppercase tracking-wider">Pending Due</p>
+                    <p id="statTotalPending" class="text-sm font-bold text-[#9A5B10] mt-0.5 truncate">₹0</p>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar & Filter -->
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </div>
+                <input type="text" id="searchInput" placeholder="Search bookings..."
+                    class="block w-full pl-9 pr-8 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none shadow-sm transition">
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                    <span id="recordCountBadge" class="text-[10px] bg-rose-50 text-rose-600 font-semibold px-2 py-0.5 rounded-full border border-rose-100">0</span>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingState" class="py-12 text-center text-slate-500 flex flex-col items-center justify-center space-y-3">
+                <svg class="animate-spin h-7 w-7 text-rose-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+                <p class="text-xs font-medium text-slate-400">Loading wedding records...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden py-12 text-center text-slate-500 flex flex-col items-center justify-center space-y-3">
+                <div class="w-12 h-12 rounded-full bg-rose-50 text-rose-400 flex items-center justify-center">
+                    <i data-lucide="inbox" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-800 text-sm">No expenses found</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Start by recording your first purchase.</p>
+                </div>
+                <a href="index.html" class="inline-flex items-center space-x-1.5 text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-full border border-rose-200 mt-2">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Add First Expense</span>
+                </a>
+            </div>
+
+            <!-- Mobile Cards Container (Populated via JS) -->
+            <div id="cardsContainer" class="space-y-3">
+                <!-- Javascript will inject mobile cards here -->
+            </div>
+
+        </main>
+
+        <!-- Mobile Bottom Navigation Dock -->
+        <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-t border-[#C5A059]/30 flex justify-center shadow-[0_-4px_16px_rgba(91,44,70,0.06)]">
+            <div class="w-full max-w-md flex items-center justify-around py-2">
+                <!-- Add Expense Tab -->
+                <a href="index.html" class="flex flex-col items-center text-[#8D6B7F] hover:text-[#5B2C46] py-1 px-4 transition">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[10.5px] font-medium font-royal tracking-wide mt-0.5">Add Expense</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span>
+                </a>
+
+                <!-- View Bookings & Summary Tab (Active) -->
+                <a href="records.html" class="flex flex-col items-center text-[#5B2C46] py-1 px-4 relative">
+                    <div class="w-6 h-6 flex items-center justify-center text-[#5B2C46]">
+                        <i data-lucide="receipt" class="w-5 h-5 stroke-[2.2]"></i>
+                    </div>
+                    <span class="text-[10.5px] font-bold font-royal tracking-wide mt-0.5 text-[#5B2C46]">Bookings & Stats</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#C5A059] mt-0.5"></span>
+                </a>
+            </div>
+        </nav>
+
+    </div> <!-- Close max-w-md container -->
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100 space-y-4">
+            <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+                <i data-lucide="trash-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h3 class="text-base font-bold text-slate-900">Delete Record?</h3>
+                <p class="text-xs text-slate-500 mt-1">Are you sure you want to delete this record? This action cannot be undone.</p>
+            </div>
+            <div class="flex items-center justify-end space-x-3 pt-2">
+                <button id="cancelDeleteBtn" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition">
+                    Cancel
+                </button>
+                <button id="confirmDeleteBtn" class="px-4 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl transition">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Record Modal (Pure Mobile-first) -->
+    <div id="editModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-end sm:items-center justify-center">
+        <div class="bg-[#FAF7F2] rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[92vh] flex flex-col shadow-2xl border-t sm:border border-[#C5A059]/40 overflow-hidden animate-in slide-in-from-bottom duration-200">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-[#50223C] to-[#632F4E] text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#C5A059]">
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm">✏️</span>
+                    <div>
+                        <h3 class="font-royal font-bold text-sm text-[#FDF9F3]">Edit Expense Record</h3>
+                        <p class="text-[10px] text-[#DFBA73] tracking-wide">Update details or advance payment</p>
+                    </div>
+                </div>
+                <button id="closeEditModalBtn" class="text-white/70 hover:text-white p-1 rounded-lg hover:bg-white/10 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Scrollable Form Body -->
+            <form id="editForm" class="overflow-y-auto p-4 space-y-3.5 text-slate-800 text-sm">
+                <input type="hidden" id="editRecordId">
+
+                <!-- Item Name -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#5B2C46] mb-1">Item Name *</label>
+                    <input type="text" id="editItemName" required placeholder="Item name"
+                        class="w-full p-2.5 bg-white border border-[#E2D5C7] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#C5A059] focus:outline-none shadow-sm">
+                </div>
+
+                <!-- Category -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#5B2C46] mb-1">Category *</label>
+                    <select id="editItemCategory" required
+                        class="w-full p-2.5 bg-white border border-[#E2D5C7] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#C5A059] focus:outline-none shadow-sm">
+                        <option value="Clothing & Attire">Clothing & Attire</option>
+                        <option value="Jewelry & Accessories">Jewelry & Accessories</option>
+                        <option value="Venue & Catering">Venue & Catering</option>
+                        <option value="DJ, Music & Crackers">DJ, Music & Crackers</option>
+                        <option value="Photography & Video">Photography & Video</option>
+                        <option value="Decor & Flowers">Decor & Flowers</option>
+                        <option value="Invitations & Sweets">Invitations & Sweets</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Hotel & Stay">Hotel & Stay</option>
+                        <option value="Gifts & Sagan">Gifts & Sagan</option>
+                        <option value="Priest / Mandap Pooja">Priest / Mandap Pooja</option>
+                        <option value="Miscellaneous">Miscellaneous</option>
+                    </select>
+                </div>
+
+                <!-- Original Amount -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#5B2C46] mb-1">Total Agreed Amount (₹) *</label>
+                    <input type="number" id="editOriginalAmount" step="any" min="0" required placeholder="0.00"
+                        class="w-full p-2.5 bg-white border border-[#E2D5C7] rounded-xl text-slate-900 text-sm font-semibold focus:ring-2 focus:ring-[#C5A059] focus:outline-none shadow-sm">
+                </div>
+
+                <!-- Payment Status Type -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#5B2C46] mb-1">Payment Status *</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="flex items-center space-x-2 p-2 bg-white border border-[#E2D5C7] rounded-xl cursor-pointer">
+                            <input type="radio" name="editPaymentType" value="Full Payment" class="text-[#5B2C46] focus:ring-[#C5A059]">
+                            <span class="text-xs font-medium text-slate-700">Full Payment</span>
+                        </label>
+                        <label class="flex items-center space-x-2 p-2 bg-white border border-[#E2D5C7] rounded-xl cursor-pointer">
+                            <input type="radio" name="editPaymentType" value="Token / Advance" class="text-[#5B2C46] focus:ring-[#C5A059]">
+                            <span class="text-xs font-medium text-slate-700">Token / Advance</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Token Amount & Due Preview -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#5B2C46] mb-1">Amount Paid Till Now (₹) *</label>
+                    <input type="number" id="editTokenAmount" step="any" min="0" placeholder="0.00"
+                        class="w-full p-2.5 bg-white border border-[#E2D5C7] rounded-xl text-slate-900 text-sm font-semibold focus:ring-2 focus:ring-[#C5A059] focus:outline-none shadow-sm">
+                    <!-- Balance Indicator -->
+                    <div id="editBalanceBanner" class="mt-1.5 p-2 rounded-lg bg-amber-50 border border-amber-200/80 flex items-center justify-between text-xs">
+                        <span class="text-amber-800 font-medium">Pending Due Balance:</span>
+                        <span id="editBalanceValue" class="font-bold text-amber-900 font-mono">₹0.00</span>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#5B2C46] mb-1">Payment Method *</label>
+                    <select id="editPaymentMethod" required
+                        class="w-full p-2.5 bg-white border border-[#E2D5C7] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#C5A059] focus:outline-none shadow-sm">
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+                    </select>
+                </div>
+
+                <!-- Who Paid -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#5B2C46] mb-1">Who Paid? *</label>
+                    <input type="text" id="editWhoPaid" required placeholder="Payer name"
+                        class="w-full p-2.5 bg-white border border-[#E2D5C7] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#C5A059] focus:outline-none shadow-sm">
+                </div>
+
+                <!-- Store / Person Name -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#5B2C46] mb-1">Store / Person Name *</label>
+                    <input type="text" id="editFromWhere" required placeholder="Store or person"
+                        class="w-full p-2.5 bg-white border border-[#E2D5C7] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#C5A059] focus:outline-none shadow-sm">
+                </div>
+
+                <!-- Contact Mobile -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#5B2C46] mb-1">Mobile Number (10 Digits)</label>
+                    <input type="tel" id="editContactMobile" maxlength="10" placeholder="10-digit number"
+                        class="w-full p-2.5 bg-white border border-[#E2D5C7] rounded-xl text-slate-900 text-sm tracking-wider font-mono focus:ring-2 focus:ring-[#C5A059] focus:outline-none shadow-sm">
+                </div>
+
+                <!-- Purchase Date -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#5B2C46] mb-1">Date of Purchase *</label>
+                    <input type="date" id="editPurchaseDate" required
+                        class="w-full p-2.5 bg-white border border-[#E2D5C7] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#C5A059] focus:outline-none shadow-sm">
+                </div>
+
+                <!-- Description / Notes -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#5B2C46] mb-1">Description / Notes</label>
+                    <textarea id="editDescription" rows="2" placeholder="Any extra notes or details"
+                        class="w-full p-2.5 bg-white border border-[#E2D5C7] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#C5A059] focus:outline-none shadow-sm"></textarea>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="pt-3 pb-2 flex items-center space-x-2">
+                    <button type="button" id="cancelEditModalBtn"
+                        class="w-1/3 py-2.5 text-xs font-bold text-slate-600 bg-slate-200 hover:bg-slate-300 rounded-xl transition">
+                        Cancel
+                    </button>
+                    <button type="submit" id="saveEditBtn"
+                        class="w-2/3 py-2.5 text-xs font-bold text-[#FDF9F3] bg-gradient-to-r from-[#5B2C46] to-[#753859] hover:opacity-95 rounded-xl shadow-md border border-[#C5A059]/60 transition flex items-center justify-center space-x-1">
+                        <span>💾</span>
+                        <span>Save Changes</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Firebase SDK (ESM/Modular Loader) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, deleteDoc, updateDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+
+        if (window.isFirebaseConfigured && window.isFirebaseConfigured()) {
+            const app = initializeApp(window.firebaseConfig);
+            window.firebaseDb = getFirestore(app);
+            window.firebaseModules = { collection, addDoc, getDocs, doc, deleteDoc, updateDoc, serverTimestamp, query, orderBy };
+        } else {
+            const banner = document.getElementById("statusBanner");
+            if (banner) banner.classList.remove("hidden");
+        }
+
+        // Initialize records fetch once Firebase is ready
+        if (window.loadRecordsData) {
+            window.loadRecordsData();
+        }
+    </script>
+    <script src="firebase-config.js"></script>
+    <script src="records.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
